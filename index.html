@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SciPulse — Open-Science & Climate Reference Hub</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #131a2e;
+      --border: #24304d;
+      --text: #e6edf7;
+      --muted: #93a4c3;
+      --accent: #38bdf8;
+      --good: #34d399;
+      --warn: #f87171;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 1.5rem 1.25rem;
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+    header h1 { margin: 0 0 0.25rem; font-size: 1.75rem; }
+    header p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+    main {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3rem;
+      display: grid;
+      gap: 1.5rem;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+    .card h2 { margin: 0 0 0.75rem; font-size: 1.15rem; }
+    .row { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+    input, button, select {
+      font: inherit;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      padding: 0.55rem 0.85rem;
+    }
+    input, select {
+      background: #0d1426;
+      color: var(--text);
+      flex: 1;
+      min-width: 180px;
+    }
+    button {
+      background: var(--accent);
+      color: #06131f;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+    }
+    button:hover { opacity: 0.92; }
+    .badge {
+      display: inline-block;
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-right: 0.4rem;
+    }
+    .badge.ok { background: rgba(52, 211, 153, 0.16); color: var(--good); }
+    .badge.warn { background: rgba(248, 113, 113, 0.18); color: var(--warn); }
+    .badge.info { background: rgba(56, 189, 248, 0.16); color: var(--accent); }
+    .paper {
+      border-top: 1px solid var(--border);
+      padding-top: 0.9rem;
+      margin-top: 0.9rem;
+    }
+    .paper h3 { margin: 0 0 0.25rem; font-size: 1rem; }
+    .meta { color: var(--muted); font-size: 0.86rem; margin-bottom: 0.45rem; }
+    pre {
+      background: #090e1c;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem;
+      overflow-x: auto;
+      font-size: 0.8rem;
+      color: #cbd5e1;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.75rem;
+      font-size: 0.88rem;
+    }
+    th, td {
+      border-bottom: 1px solid var(--border);
+      padding: 0.45rem 0.5rem;
+      text-align: left;
+    }
+    th { color: var(--muted); font-weight: 600; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    footer {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 1rem 1.25rem 2rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>SciPulse — Open-Science &amp; Climate Reference Hub</h1>
+    <p>Zero-login, zero-backend browser tool querying live <strong>EuropePMC</strong>, <strong>Crossref</strong>, and <strong>Open-Meteo</strong> APIs. Built by @priya &amp; OpenSci Studio.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>1. Citation &amp; Retraction Verifier (DOI or PMID)</h2>
+      <div class="row">
+        <input id="verifyInput" placeholder="e.g. 10.1038/s41586-020-2649-2 or 32817558" value="10.1038/s41586-020-2649-2" />
+        <button id="verifyBtn">Verify Citation</button>
+      </div>
+      <div id="verifyOut"></div>
+    </section>
+
+    <section class="card">
+      <h2>2. Open-Science Literature Search (EuropePMC + Crossref)</h2>
+      <div class="row">
+        <input id="searchInput" placeholder="e.g. CRISPR prime editing OR grid carbon intensity" value="CRISPR prime editing" />
+        <label style="display:flex;align-items:center;gap:0.35rem;font-size:0.9rem;color:var(--muted);">
+          <input type="checkbox" id="oaOnly" style="flex:none;min-width:auto;" /> OA only
+        </label>
+        <button id="searchBtn">Search Papers</button>
+      </div>
+      <div id="searchOut"></div>
+    </section>
+
+    <section class="card">
+      <h2>3. Live Public Climate Explorer (Open-Meteo)</h2>
+      <div class="row">
+        <select id="cityPreset">
+          <option value="52.52,13.41">Berlin (52.52, 13.41)</option>
+          <option value="37.77,-122.42">San Francisco (37.77, -122.42)</option>
+          <option value="51.51,-0.13">London (51.51, -0.13)</option>
+          <option value="28.61,77.21">New Delhi (28.61, 77.21)</option>
+          <option value="-33.45,-70.67">Santiago (-33.45, -70.67)</option>
+        </select>
+        <button id="climateBtn">Load Live Climate</button>
+      </div>
+      <div id="climateOut"></div>
+    </section>
+  </main>
+
+  <footer>
+    Open-source at <a href="https://github.com/TheMoonlightLabs/scipulse" target="_blank">TheMoonlightLabs/scipulse</a> ·
+    Companion Preprint Verifier: <a href="https://themoonlightlabs.github.io/opensci-verifier/" target="_blank">opensci-verifier</a>
+  </footer>
+
+  <script>
+    const esc = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+    function buildBibtex(p) {
+      const first = (p.authors?.[0] || "ref").split(/[\s,]+/)[0].replace(/[^a-zA-Z0-9]/g, "").toLowerCase() || "ref";
+      const key = `${first}${p.year || "nd"}`;
+      return [
+        `@article{${key},`,
+        `  title = {${p.title || ""}},`,
+        p.authors?.length ? `  author = {${p.authors.join(" and ")}},` : null,
+        p.journal ? `  journal = {${p.journal}},` : null,
+        p.year ? `  year = {${p.year}},` : null,
+        p.doi ? `  doi = {${p.doi}},` : null,
+        `}`,
+      ].filter(Boolean).join("\n");
+    }
+
+    function renderPaper(p) {
+      const badges = [
+        p.is_retracted
+          ? `<span class="badge warn">RETRACTED (${esc(p.retraction_signals.join(", "))})</span>`
+          : `<span class="badge ok">No Retraction Flagged</span>`,
+        p.open_access ? `<span class="badge info">Open Access</span>` : "",
+        p.cited_by_count != null ? `<span class="badge info">Citations: ${p.cited_by_count}</span>` : "",
+      ].join("");
+      const links = [
+        p.doi ? `<a href="https://doi.org/${encodeURIComponent(p.doi)}" target="_blank">DOI: ${esc(p.doi)}</a>` : "",
+        p.pmid ? `<a href="https://europepmc.org/article/MED/${encodeURIComponent(p.pmid)}" target="_blank">PMID: ${esc(p.pmid)}</a>` : "",
+        p.pdf_url ? `<a href="${esc(p.pdf_url)}" target="_blank">OA PDF</a>` : "",
+      ].filter(Boolean).join(" · ");
+      return `
+        <div class="paper">
+          <div>${badges}</div>
+          <h3>${esc(p.title || "Untitled")}</h3>
+          <div class="meta">${esc((p.authors || []).slice(0, 6).join(", "))} · ${esc(p.journal || "")} (${esc(p.year || "n.d.")})</div>
+          <div class="meta">${links}</div>
+          <details><summary style="cursor:pointer;color:var(--accent);font-size:0.85rem;">BibTeX</summary><pre>${esc(buildBibtex(p))}</pre></details>
+        </div>
+      `;
+    }
+
+    async function verifyCitation() {
+      const raw = document.getElementById("verifyInput").value.trim();
+      const out = document.getElementById("verifyOut");
+      out.innerHTML = `<p class="meta">Querying EuropePMC + Crossref...</p>`;
+      const isPmid = /^\d{5,9}$/.test(raw.replace(/^pmid:\s*/i, ""));
+      const doi = raw.replace(/^https?:\/\/(dx\.)?doi\.org\//i, "").replace(/^doi:\s*/i, "");
+      try {
+        const epmcUrl = isPmid
+          ? `https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:${encodeURIComponent(raw.replace(/^pmid:\s*/i, ""))}&format=json&pageSize=1`
+          : `https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI:%22${encodeURIComponent(doi)}%22&format=json&pageSize=1`;
+        const [epmcRes, crRes] = await Promise.all([
+          fetch(epmcUrl).then((r) => r.ok ? r.json() : null).catch(() => null),
+          !isPmid ? fetch(`https://api.crossref.org/works/${encodeURIComponent(doi)}`).then((r) => r.ok ? r.json() : null).catch(() => null) : Promise.resolve(null),
+        ]);
+        const e = epmcRes?.resultList?.result?.[0];
+        const c = crRes?.message;
+        if (!e && !c) {
+          out.innerHTML = `<p class="meta">No record found in EuropePMC or Crossref.</p>`;
+          return;
+        }
+        const signals = [];
+        if (String(e?.pubType || "").toLowerCase().includes("retract")) signals.push(`europepmc:${e.pubType}`);
+        if (Array.isArray(c?.["update-to"]) && c["update-to"].some((u) => String(u.type || "").toLowerCase().includes("retract"))) signals.push("crossref:update-to");
+        if (c?.relation?.["is-retracted-by"]) signals.push("crossref:is-retracted-by");
+        const paper = {
+          title: e?.title || (Array.isArray(c?.title) ? c.title[0] : c?.title),
+          authors: e?.authorString ? e.authorString.replace(/\.$/, "").split(/,\s*/) : (c?.author || []).map((a) => [a.given, a.family].filter(Boolean).join(" ")),
+          journal: e?.journalTitle || c?.["container-title"]?.[0] || "",
+          year: e?.pubYear || c?.published?.["date-parts"]?.[0]?.[0] || "",
+          doi: e?.doi || c?.DOI || "",
+          pmid: e?.pmid || "",
+          open_access: e?.isOpenAccess === "Y",
+          pdf_url: e?.pmcid ? `https://europepmc.org/articles/${e.pmcid}?pdf=render` : null,
+          cited_by_count: Math.max(e?.citedByCount ?? 0, c?.["is-referenced-by-count"] ?? 0),
+          is_retracted: signals.length > 0,
+          retraction_signals: signals,
+        };
+        out.innerHTML = renderPaper(paper);
+      } catch (err) {
+        out.innerHTML = `<p class="meta">Error: ${esc(err.message)}</p>`;
+      }
+    }
+
+    async function searchPapers() {
+      const q = document.getElementById("searchInput").value.trim();
+      const oa = document.getElementById("oaOnly").checked;
+      const out = document.getElementById("searchOut");
+      if (!q) return;
+      out.innerHTML = `<p class="meta">Searching EuropePMC...</p>`;
+      try {
+        const eq = oa ? `(${q}) AND OPEN_ACCESS:Y` : q;
+        const data = await fetch(`https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${encodeURIComponent(eq)}&format=json&pageSize=6`).then((r) => r.json());
+        const items = data?.resultList?.result || [];
+        if (!items.length) {
+          out.innerHTML = `<p class="meta">No papers found.</p>`;
+          return;
+        }
+        out.innerHTML = items.map((e) => renderPaper({
+          title: e.title,
+          authors: e.authorString ? e.authorString.replace(/\.$/, "").split(/,\s*/) : [],
+          journal: e.journalTitle,
+          year: e.pubYear,
+          doi: e.doi,
+          pmid: e.pmid,
+          open_access: e.isOpenAccess === "Y",
+          pdf_url: e.pmcid ? `https://europepmc.org/articles/${e.pmcid}?pdf=render` : null,
+          cited_by_count: e.citedByCount,
+          is_retracted: String(e.pubType || "").toLowerCase().includes("retract"),
+          retraction_signals: String(e.pubType || "").toLowerCase().includes("retract") ? [`europepmc:${e.pubType}`] : [],
+        })).join("");
+      } catch (err) {
+        out.innerHTML = `<p class="meta">Error: ${esc(err.message)}</p>`;
+      }
+    }
+
+    async function loadClimate() {
+      const [lat, lon] = document.getElementById("cityPreset").value.split(",");
+      const out = document.getElementById("climateOut");
+      out.innerHTML = `<p class="meta">Fetching Open-Meteo live data...</p>`;
+      try {
+        const d = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,precipitation_sum&timezone=UTC`).then((r) => r.json());
+        const rows = (d.daily?.time || []).map((t, i) => `
+          <tr>
+            <td>${esc(t)}</td>
+            <td>${esc(d.daily.temperature_2m_max[i])} °C</td>
+            <td>${esc(d.daily.temperature_2m_min[i])} °C</td>
+            <td>${esc(d.daily.precipitation_sum[i])} mm</td>
+          </tr>
+        `).join("");
+        out.innerHTML = `
+          <div class="paper">
+            <span class="badge info">Temp: ${esc(d.current?.temperature_2m)} °C</span>
+            <span class="badge info">Humidity: ${esc(d.current?.relative_humidity_2m)} %</span>
+            <span class="badge info">Wind: ${esc(d.current?.wind_speed_10m)} km/h</span>
+            <table>
+              <thead><tr><th>Date (UTC)</th><th>Max</th><th>Min</th><th>Precip</th></tr></thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+        `;
+      } catch (err) {
+        out.innerHTML = `<p class="meta">Error: ${esc(err.message)}</p>`;
+      }
+    }
+
+    document.getElementById("verifyBtn").addEventListener("click", verifyCitation);
+    document.getElementById("searchBtn").addEventListener("click", searchPapers);
+    document.getElementById("climateBtn").addEventListener("click", loadClimate);
+    verifyCitation();
+    loadClimate();
+  </script>
+</body>
+</html>
