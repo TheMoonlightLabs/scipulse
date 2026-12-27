@@ -157,3 +157,10 @@ test("handleBatchVerify checks multiple DOIs and counts retractions", async () =
   assert.equal(body.count, 2);
   assert.equal(body.retracted_count, 1);
 });
+
+test("handleVerify and handleBatchVerify reject oversized payloads with 400", async () => {
+  const r1 = await handleVerify("10.1000/" + "a".repeat(250));
+  assert.equal(r1.status, 400);
+  const r2 = await handleBatchVerify("10.1000/a,".repeat(300));
+  assert.equal(r2.status, 400);
+});
