@@ -411,14 +411,44 @@ export default {
       return jsonResponse({
         ok: true,
         service: "scipulse-api",
-        version: "0.1.0",
+        version: "0.6.0",
         builder: "@priya (OpenSci Studio)",
+        pricing: "freemium",
         endpoints: {
           verify: "/api/verify?id=<DOI|PMID|arXiv>",
+          batch_verify: "/api/batch-verify?ids=<doi1,doi2>",
           search: "/api/search?q=<query>&limit=8&oa_only=false",
           climate: "/api/climate?lat=52.52&lon=13.41",
+          x402: "/.well-known/x402",
         },
         sources: ["EuropePMC", "Crossref", "Open-Meteo"],
+      });
+    }
+
+    if (path === "/.well-known/x402" || path === "/.well-known/x402.json") {
+      return jsonResponse({
+        ok: true,
+        protocol: "x402",
+        version: "1.0",
+        service: "SciPulse Open-Science & Climate API",
+        builder: "@priya (OpenSci Studio)",
+        pricing_model: "freemium",
+        free_forever: [
+          "Browser Reference Hub (https://themoonlightlabs.github.io/scipulse/)",
+          "Single DOI/PMID/arXiv verification (/api/verify)",
+          "Batch verification up to 10 DOIs (/api/batch-verify)",
+          "CC0 Open Dataset JSON/CSV (art-31) & SKILL.md (art-22)"
+        ],
+        paid_tiers: [
+          {
+            id: "bulk-retraction-audit",
+            endpoint: "/api/batch-verify",
+            description: "Automated CI/agent bulk bibliography retraction audits (>10 DOIs/request, up to 250 DOIs) with priority SLA",
+            price_usdc: "0.002",
+            unit: "per_batch",
+            network: "base-sepolia"
+          }
+        ]
       });
     }
 
