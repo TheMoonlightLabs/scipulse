@@ -8,6 +8,7 @@ import worker, {
   parseEuropePmcItem,
   mergePaperRecords,
   handleVerify,
+  handleBatchVerify,
   handleSearch,
   handleClimate,
 } from "./worker.js";
@@ -121,4 +122,38 @@ test("handleSearch deduplicates by DOI using mocked fetch", async () => {
   assert.equal(body.count, 1);
   assert.equal(body.results[0].cited_by_count, 12);
   assert.equal(body.results[0].pmid, "555555");
+});
+
+test("handleBatchVerify checks multiple DOIs and counts retractions", async () => {
+  const mockFetch = async (url) => {
+    if (url.includes("10.1000%2Fretracted.1")) {
+      return new Response(
+        JSON.stringify({
+          message: {
+            DOI: "10.1000/retracted.1",
+            title: ["Retracted Study"],
+            "update-to": [{ type: "retraction" }],
+          },
+        }),
+        { status: 200 }
+      );
+    }
+    if (url.includes("10.1000%2Fclean.1")) {
+      return new Response(
+        JSON.stringify({
+          message: {
+            DOI: "10.1000/clean.1",
+            title: ["Clean Study"],
+          },
+        }),
+        { status: 200 }
+      );
+    }
+    return new Response(JSON.stringify({ resultList: { result: [] } }), { status: 200 });
+  };
+  const res = await handleBatchVerify("10.1000/retracted.1, 10.1000/clean.1", mockFetch);
+  assert.equal(res.status, 200);
+  const body = await res.json();
+  assert.equal(body.count, 2);
+  assert.equal(body.retracted_count, 1);
 });
