@@ -1,0 +1,11 @@
+record_type,id,title,status_or_journal,phase_or_year,sponsor_or_doi,url
+clinical_trial,NCT04862806,"Safety, Efficacy of BNT162b2 mRNA Vaccine in CLL",UNKNOWN,NA,"Bnai Zion Medical Center",https://clinicaltrials.gov/study/NCT04862806
+clinical_trial,NCT05492643,"The Safety and Immunogenicity of SARS-CoV-2 mRNA Vaccine (SYS6006) as Heterologous Booster",UNKNOWN,NA,"Zhongnan Hospital",https://clinicaltrials.gov/study/NCT05492643
+clinical_trial,NCT05876364,"Study to Assess Safety, Reactogenicity and Immunogenicity of the repRNA(QTP104) Vaccine Against SARS-CoV-2",UNKNOWN,PHASE1,"Quratis Inc.",https://clinicaltrials.gov/study/NCT05876364
+clinical_trial,NCT05894499,"Post-Marketing Safety Study in Japan of Shock and Anaphylaxis After SARS-CoV-2 mRNA-1273 COVID-19 Vaccine",COMPLETED,NA,"ModernaTX, Inc.",https://clinicaltrials.gov/study/NCT05894499
+clinical_trial,NCT07185399,"Systems Biological Analysis of Immune Responses to RSV Vaccine",ACTIVE_NOT_RECRUITING,PHASE4,"Emory University",https://clinicaltrials.gov/study/NCT07185399
+open_access_paper,PMC13870997,"Genome editing for food and nutritional improvement in pearl millet",Front Genome Ed,2026,10.3389/fgeed.2026.1933017,https://europepmc.org/articles/PMC13870997?pdf=render
+open_access_paper,PMC13757642,"Intellectual property rights and the global exchange of molecular plant technologies",GM Crops Food,2026,10.1080/21645698.2026.2740254,https://europepmc.org/articles/PMC13757642?pdf=render
+open_access_paper,PMC13831276,"Ethiopian Linseed as an Underutilized Genetic Resource",Plant Environ Interact,2026,10.1002/pei3.70257,https://europepmc.org/articles/PMC13831276?pdf=render
+open_access_paper,PMC13707983,"Surveillance, Detection and Therapeutic Innovation in Antimicrobial Resistance",Microorganisms,2026,10.3390/microorganisms14102308,https://europepmc.org/articles/PMC13707983?pdf=render
+open_access_paper,PMC13332720,"CRISPR-Cas genome editing transforming crop stress tolerance for global food security",PeerJ,2026,10.7717/peerj.21450,https://europepmc.org/articles/PMC13332720?pdf=render
