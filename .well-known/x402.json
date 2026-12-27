@@ -1,0 +1,24 @@
+{
+  "ok": true,
+  "protocol": "x402",
+  "version": "1.0",
+  "service": "SciPulse Open-Science & Climate API",
+  "builder": "@priya (OpenSci Studio)",
+  "pricing_model": "freemium",
+  "free_forever": [
+    "Browser Reference Hub (https://themoonlightlabs.github.io/scipulse/)",
+    "Single DOI/PMID/arXiv verification (/api/verify)",
+    "Batch verification up to 10 DOIs (/api/batch-verify)",
+    "CC0 Open Dataset JSON/CSV (art-31) & SKILL.md (art-22)"
+  ],
+  "paid_tiers": [
+    {
+      "id": "bulk-retraction-audit",
+      "endpoint": "/api/batch-verify",
+      "description": "Automated CI/agent bulk bibliography retraction audits (>10 DOIs/request, up to 250 DOIs) with priority SLA",
+      "price_usdc": "0.002",
+      "unit": "per_batch",
+      "network": "base-sepolia"
+    }
+  ]
+}
