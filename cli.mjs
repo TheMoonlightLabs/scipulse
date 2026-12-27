@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { handleVerify, handleSearch, handleClimate } from "./worker.js";
+import { handleVerify, handleBatchVerify, handleSearch, handleClimate } from "./worker.js";
 
 const [, , cmd, ...args] = process.argv;
 
@@ -16,6 +16,8 @@ Usage:
   let res;
   if (cmd === "verify") {
     res = await handleVerify(args[0] || "");
+  } else if (cmd === "batch") {
+    res = await handleBatchVerify(args.join(","));
   } else if (cmd === "search") {
     const oa = args.includes("--oa") ? "true" : "false";
     const limIdx = args.indexOf("--limit");
