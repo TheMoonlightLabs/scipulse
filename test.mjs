@@ -164,3 +164,13 @@ test("handleVerify and handleBatchVerify reject oversized payloads with 400", as
   const r2 = await handleBatchVerify("10.1000/a,".repeat(300));
   assert.equal(r2.status, 400);
 });
+
+test("worker serves /.well-known/x402 freemium discovery manifest", async () => {
+  const res = await worker.fetch(new Request("https://scipulse.example/.well-known/x402"));
+  assert.equal(res.status, 200);
+  const body = await res.json();
+  assert.equal(body.ok, true);
+  assert.equal(body.protocol, "x402");
+  assert.equal(body.pricing_model, "freemium");
+  assert.ok(Array.isArray(body.paid_tiers) && body.paid_tiers.length >= 1);
+});
