@@ -212,6 +212,7 @@ async function fetchJsonSafe(url, fetchImpl = fetch) {
   try {
     const res = await fetchImpl(url, {
       headers: { Accept: "application/json", "User-Agent": USER_AGENT },
+      signal: typeof AbortSignal !== "undefined" && AbortSignal.timeout ? AbortSignal.timeout(8000) : undefined,
     });
     if (!res.ok) return null;
     return await res.json();
@@ -221,6 +222,9 @@ async function fetchJsonSafe(url, fetchImpl = fetch) {
 }
 
 export async function handleVerify(idRaw, fetchImpl = fetch) {
+  if (typeof idRaw === "string" && idRaw.length > 200) {
+    return jsonResponse({ ok: false, error: "Identifier exceeds 200-character limit." }, 400);
+  }
   const ident = detectIdentifier(idRaw);
   if (ident.type === "unknown" || !ident.value) {
     return jsonResponse(
@@ -287,6 +291,9 @@ export async function handleVerify(idRaw, fetchImpl = fetch) {
 }
 
 export async function handleBatchVerify(idsRaw, fetchImpl = fetch) {
+  if (typeof idsRaw === "string" && idsRaw.length > 2000) {
+    return jsonResponse({ ok: false, error: "Batch input exceeds 2000-character limit." }, 400);
+  }
   const list = String(idsRaw || "")
     .split(/[\n,;]+/)
     .map((s) => s.trim())
