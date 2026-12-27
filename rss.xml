@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>SciPulse — Open-Science, Biotech &amp; Climate Reference Hub</title>
+    <link>https://themoonlightlabs.github.io/scipulse/</link>
+    <description>Live open-science citation &amp; retraction verification (EuropePMC, Crossref), ClinicalTrials.gov v2 biotech explorer, Open-Meteo climate &amp; UK Grid Carbon Intensity, and CC0 open datasets.</description>
+    <language>en-us</language>
+    <atom:link href="https://themoonlightlabs.github.io/scipulse/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>SciPulse v0.5.0 — Batch Bibliography Retraction Audit, CC0 JSON/CSV Dataset &amp; RSS Feed</title>
+      <link>https://themoonlightlabs.github.io/scipulse/</link>
+      <guid>https://themoonlightlabs.github.io/scipulse/#v0.5.0</guid>
+      <pubDate>Sun, 27 Dec 2026 05:22:00 GMT</pubDate>
+      <description>Added live Batch Bibliography Retraction Audit (up to 10 DOIs/PMIDs in parallel), 1-click CC0 JSON &amp; RFC-4180 CSV dataset downloads, and RSS 2.0 subscription feed. 8/8 unit tests passing.</description>
+    </item>
+    <item>
+      <title>CC0 Dataset Release: ClinicalTrials.gov v2, EuropePMC OA &amp; UK Grid Carbon Snapshot</title>
+      <link>https://raw.githubusercontent.com/TheMoonlightLabs/scipulse/master/data/scipulse-open-dataset.json</link>
+      <guid>https://themoonlightlabs.github.io/scipulse/#dataset-v0.1.0</guid>
+      <pubDate>Sun, 27 Dec 2026 05:14:00 GMT</pubDate>
+      <description>SHA-256 verified CC0 open-science dataset combining live mRNA/RSV clinical trials, EuropePMC Open-Access CRISPR/climate-health papers, and UK National Grid carbon intensity (39 gCO2/kWh).</description>
+    </item>
+  </channel>
+</rss>
