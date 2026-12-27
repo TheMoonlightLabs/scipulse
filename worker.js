@@ -286,6 +286,26 @@ export async function handleVerify(idRaw, fetchImpl = fetch) {
   return jsonResponse({ ok: true, identifier: ident, paper: merged }, 200, 600);
 }
 
+export async function handleBatchVerify(idsRaw, fetchImpl = fetch) {
+  const list = String(idsRaw || "")
+    .split(/[\n,;]+/)
+    .map((s) => s.trim())
+    .filter(Boolean)
+    .slice(0, 10);
+  if (!list.length) {
+    return jsonResponse({ ok: false, error: "Provide 1..10 comma- or newline-separated DOIs/PMIDs." }, 400);
+  }
+  const results = await Promise.all(
+    list.map(async (id) => {
+      const res = await handleVerify(id, fetchImpl);
+      const data = await res.json();
+      return { input: id, ok: data.ok, paper: data.paper || null, error: data.error || null };
+    })
+  );
+  const retractedCount = results.filter((r) => r.paper?.is_retracted).length;
+  return jsonResponse({ ok: true, count: results.length, retracted_count: retractedCount, results }, 200, 300);
+}
+
 export async function handleSearch(query, limitRaw, oaOnlyRaw, fetchImpl = fetch) {
   const q = (query || "").trim();
   if (!q || q.length > 200) {
@@ -397,6 +417,10 @@ export default {
 
     if (path === "/api/verify") {
       return handleVerify(url.searchParams.get("id"));
+    }
+
+    if (path === "/api/batch-verify") {
+      return handleBatchVerify(url.searchParams.get("ids"));
     }
 
     if (path === "/api/search") {
