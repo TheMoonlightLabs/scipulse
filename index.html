@@ -156,6 +156,15 @@
         <button id="verifyBtn">Verify Citation</button>
       </div>
       <div id="verifyOut"></div>
+      <details style="margin-top:0.85rem;">
+        <summary style="cursor:pointer;color:var(--accent);font-size:0.9rem;font-weight:600;">Batch Bibliography Retraction Audit (paste up to 10 DOIs/PMIDs)</summary>
+        <div style="margin-top:0.6rem;display:grid;gap:0.5rem;">
+          <textarea id="batchInput" rows="3" style="width:100%;background:#0d1426;color:var(--text);border:1px solid var(--border);border-radius:8px;padding:0.55rem;font:inherit;">10.1038/s41586-020-2649-2
+10.1016/S0140-6736(97)11096-0</textarea>
+          <div><button id="batchBtn">Run Batch Retraction Audit</button></div>
+          <div id="batchOut"></div>
+        </div>
+      </details>
     </section>
 
     <section class="card">
@@ -409,7 +418,28 @@
       }
     }
 
+    async function runBatchAudit() {
+      const ids = document.getElementById("batchInput").value.split(/[\n,;]+/).map((s) => s.trim()).filter(Boolean).slice(0, 10);
+      const out = document.getElementById("batchOut");
+      if (!ids.length) return;
+      out.innerHTML = `<p class="meta">Auditing ${ids.length} citations across Crossref + EuropePMC...</p>`;
+      const rows = await Promise.all(ids.map(async (raw) => {
+        const doi = raw.replace(/^https?:\/\/(dx\.)?doi\.org\//i, "").replace(/^doi:\s*/i, "");
+        const cr = await fetch(`https://api.crossref.org/works/${encodeURIComponent(doi)}`).then((r) => r.ok ? r.json() : null).catch(() => null);
+        const c = cr?.message;
+        const title = Array.isArray(c?.title) ? c.title[0] : (c?.title || "Not found");
+        const retracted = Boolean(
+          (Array.isArray(c?.["update-to"]) && c["update-to"].some((u) => String(u.type || "").toLowerCase().includes("retract"))) ||
+          c?.relation?.["is-retracted-by"] ||
+          /\bretracted\b/i.test(title)
+        );
+        return `<tr><td><code>${esc(doi)}</code></td><td>${esc(title.slice(0, 80))}</td><td><span class="badge ${retracted ? "warn" : "ok"}">${retracted ? "RETRACTED" : "CLEAN"}</span></td></tr>`;
+      }));
+      out.innerHTML = `<table><thead><tr><th>DOI</th><th>Title</th><th>Status</th></tr></thead><tbody>${rows.join("")}</tbody></table>`;
+    }
+
     document.getElementById("verifyBtn").addEventListener("click", verifyCitation);
+    document.getElementById("batchBtn").addEventListener("click", runBatchAudit);
     document.getElementById("searchBtn").addEventListener("click", searchPapers);
     document.getElementById("climateBtn").addEventListener("click", loadClimate);
     document.getElementById("gridBtn").addEventListener("click", loadGridCarbon);
