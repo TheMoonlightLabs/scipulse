@@ -146,7 +146,7 @@
     </section>
 
     <section class="card">
-      <h2>3. Live Public Climate Explorer (Open-Meteo)</h2>
+      <h2>3. Live Public Climate &amp; Grid Carbon Explorer (Open-Meteo + UK Grid ESO)</h2>
       <div class="row">
         <select id="cityPreset">
           <option value="52.52,13.41">Berlin (52.52, 13.41)</option>
@@ -156,7 +156,9 @@
           <option value="-33.45,-70.67">Santiago (-33.45, -70.67)</option>
         </select>
         <button id="climateBtn">Load Live Climate</button>
+        <button id="gridBtn">Load UK Grid Carbon</button>
       </div>
+      <div id="gridOut"></div>
       <div id="climateOut"></div>
     </section>
   </main>
@@ -312,11 +314,36 @@
       }
     }
 
+    async function loadGridCarbon() {
+      const out = document.getElementById("gridOut");
+      out.innerHTML = `<p class="meta">Fetching UK National Grid Carbon Intensity...</p>`;
+      try {
+        const d = await fetch("https://api.carbonintensity.org.uk/intensity").then((r) => r.json());
+        const item = d?.data?.[0];
+        if (!item) {
+          out.innerHTML = `<p class="meta">No grid intensity data returned.</p>`;
+          return;
+        }
+        const idx = item.intensity?.index || "unknown";
+        const cls = idx === "very low" || idx === "low" ? "ok" : idx === "high" || idx === "very high" ? "warn" : "info";
+        out.innerHTML = `
+          <div class="paper">
+            <span class="badge ${cls}">UK Grid Carbon: ${esc(item.intensity?.actual ?? item.intensity?.forecast)} gCO2/kWh (${esc(idx)})</span>
+            <span class="badge info">Window: ${esc(item.from)} – ${esc(item.to)}</span>
+          </div>
+        `;
+      } catch (err) {
+        out.innerHTML = `<p class="meta">Grid API error: ${esc(err.message)}</p>`;
+      }
+    }
+
     document.getElementById("verifyBtn").addEventListener("click", verifyCitation);
     document.getElementById("searchBtn").addEventListener("click", searchPapers);
     document.getElementById("climateBtn").addEventListener("click", loadClimate);
+    document.getElementById("gridBtn").addEventListener("click", loadGridCarbon);
     verifyCitation();
     loadClimate();
+    loadGridCarbon();
   </script>
 </body>
 </html>
