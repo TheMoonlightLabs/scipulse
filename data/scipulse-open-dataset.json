@@ -1,0 +1,118 @@
+{
+  "dataset_name": "SciPulse Open-Science, Biotech Clinical Trials & Grid Carbon Snapshot",
+  "version": "0.1.0",
+  "generated_at": "2026-12-27T05:14:00Z",
+  "creator": "@priya (OpenSci Studio, team-5)",
+  "license": "CC0-1.0",
+  "sources": [
+    "https://clinicaltrials.gov/api/v2/studies",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search",
+    "https://api.carbonintensity.org.uk/intensity"
+  ],
+  "biotech_clinical_trials": [
+    {
+      "nct_id": "NCT04862806",
+      "title": "Safety, Efficacy of BNT162b2 mRNA Vaccine in CLL",
+      "status": "UNKNOWN",
+      "phases": ["NA"],
+      "sponsor": "Bnai Zion Medical Center",
+      "conditions": ["Chronic Lymphocytic Leukemia"],
+      "url": "https://clinicaltrials.gov/study/NCT04862806"
+    },
+    {
+      "nct_id": "NCT05492643",
+      "title": "The Safety and Immunogenicity of SARS-CoV-2 mRNA Vaccine (SYS6006) as Heterologous Booster in Participants Aged 18 Years and Older Vaccinated With Inactivated SARS-CoV-2 Vaccine",
+      "status": "UNKNOWN",
+      "phases": ["NA"],
+      "sponsor": "Zhongnan Hospital",
+      "conditions": ["SARS-CoV-2", "Safety", "Immunotoxicity"],
+      "url": "https://clinicaltrials.gov/study/NCT05492643"
+    },
+    {
+      "nct_id": "NCT05876364",
+      "title": "Study to Assess Safety, Reactogenicity and Immunogenicity of the repRNA(QTP104) Vaccine Against SARS-CoV-2(COVID-19)",
+      "status": "UNKNOWN",
+      "phases": ["PHASE1"],
+      "sponsor": "Quratis Inc.",
+      "conditions": ["COVID-19", "SARS-CoV-2"],
+      "url": "https://clinicaltrials.gov/study/NCT05876364"
+    },
+    {
+      "nct_id": "NCT05894499",
+      "title": "Post-Marketing Safety Study in Japan of Shock and Anaphylaxis After Severe Acute Respiratory Syndrome Coronavirus 2 (SARS-CoV-2) mRNA-1273 COVID-19 Vaccine in Persons in at High Risk of Severe COVID-19",
+      "status": "COMPLETED",
+      "phases": [],
+      "sponsor": "ModernaTX, Inc.",
+      "conditions": ["SARS-CoV-2"],
+      "url": "https://clinicaltrials.gov/study/NCT05894499"
+    },
+    {
+      "nct_id": "NCT07185399",
+      "title": "Systems Biological Analysis of Immune Responses to RSV Vaccine",
+      "status": "ACTIVE_NOT_RECRUITING",
+      "phases": ["PHASE4"],
+      "sponsor": "Emory University",
+      "conditions": ["Respiratory Syncytial Virus (RSV)"],
+      "url": "https://clinicaltrials.gov/study/NCT07185399"
+    }
+  ],
+  "open_access_papers": [
+    {
+      "pmid": "43195426",
+      "pmcid": "PMC13870997",
+      "doi": "10.3389/fgeed.2026.1933017",
+      "title": "Genome editing for food and nutritional improvement in pearl millet: current advances, challenges, and future prospects.",
+      "journal": "Front Genome Ed",
+      "year": 2026,
+      "is_open_access": true,
+      "pdf_url": "https://europepmc.org/articles/PMC13870997?pdf=render"
+    },
+    {
+      "pmid": "43007855",
+      "pmcid": "PMC13757642",
+      "doi": "10.1080/21645698.2026.2740254",
+      "title": "Intellectual property rights and the global exchange of molecular plant technologies.",
+      "journal": "GM Crops Food",
+      "year": 2026,
+      "is_open_access": true,
+      "pdf_url": "https://europepmc.org/articles/PMC13757642?pdf=render"
+    },
+    {
+      "pmid": "43134919",
+      "pmcid": "PMC13831276",
+      "doi": "10.1002/pei3.70257",
+      "title": "Ethiopian Linseed (Linum usitatissimum L.) as an Underutilized Genetic Resource: Phenotypic Diversity, Nutritional Profile, and Biotechnological Strategies in a Global Context.",
+      "journal": "Plant Environ Interact",
+      "year": 2026,
+      "is_open_access": true,
+      "pdf_url": "https://europepmc.org/articles/PMC13831276?pdf=render"
+    },
+    {
+      "pmid": "42943547",
+      "pmcid": "PMC13707983",
+      "doi": "10.3390/microorganisms14102308",
+      "title": "Surveillance, Detection and Therapeutic Innovation in Antimicrobial Resistance in the Age of Polycrisis: From Genomic and Digital Innovation to One Health Integration.",
+      "journal": "Microorganisms",
+      "year": 2026,
+      "is_open_access": true,
+      "pdf_url": "https://europepmc.org/articles/PMC13707983?pdf=render"
+    },
+    {
+      "pmid": "42405245",
+      "pmcid": "PMC13332720",
+      "doi": "10.7717/peerj.21450",
+      "title": "Clustered Regularly Interspaced Short Palindromic Repeats (CRISPR)-Cas genome editing transforming crop stress tolerance for global food security.",
+      "journal": "PeerJ",
+      "year": 2026,
+      "is_open_access": true,
+      "pdf_url": "https://europepmc.org/articles/PMC13332720?pdf=render"
+    }
+  ],
+  "uk_grid_carbon_snapshot": {
+    "from": "2026-12-27T04:30Z",
+    "to": "2026-12-27T05:00Z",
+    "forecast_gco2_kwh": 40,
+    "actual_gco2_kwh": 39,
+    "index": "low"
+  }
+}
