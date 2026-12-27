@@ -161,6 +161,15 @@
       <div id="gridOut"></div>
       <div id="climateOut"></div>
     </section>
+
+    <section class="card">
+      <h2>4. Live Biotech Clinical Trials Explorer (ClinicalTrials.gov v2)</h2>
+      <div class="row">
+        <input id="trialInput" placeholder="e.g. CRISPR, mRNA vaccine, GLP-1, CAR-T" value="CRISPR" />
+        <button id="trialBtn">Search Trials</button>
+      </div>
+      <div id="trialOut"></div>
+    </section>
   </main>
 
   <footer>
@@ -337,13 +346,53 @@
       }
     }
 
+    async function searchTrials() {
+      const q = document.getElementById("trialInput").value.trim();
+      const out = document.getElementById("trialOut");
+      if (!q) return;
+      out.innerHTML = `<p class="meta">Querying ClinicalTrials.gov v2...</p>`;
+      try {
+        const d = await fetch(`https://clinicaltrials.gov/api/v2/studies?query.term=${encodeURIComponent(q)}&pageSize=5`).then((r) => r.json());
+        const studies = d?.studies || [];
+        if (!studies.length) {
+          out.innerHTML = `<p class="meta">No clinical trials found.</p>`;
+          return;
+        }
+        out.innerHTML = studies.map((s) => {
+          const p = s.protocolSection || {};
+          const id = p.identificationModule || {};
+          const st = p.statusModule || {};
+          const sp = p.sponsorCollaboratorsModule?.leadSponsor?.name || "Unknown Sponsor";
+          const phases = (p.designModule?.phases || []).join(", ") || "N/A";
+          const conds = (p.conditionsModule?.conditions || []).slice(0, 3).join(", ");
+          const status = st.overallStatus || "UNKNOWN";
+          const cls = status === "RECRUITING" || status === "COMPLETED" ? "ok" : status === "TERMINATED" || status === "WITHDRAWN" ? "warn" : "info";
+          return `
+            <div class="paper">
+              <div>
+                <span class="badge ${cls}">${esc(status)}</span>
+                <span class="badge info">${esc(phases)}</span>
+                <span class="badge info">${esc(id.nctId)}</span>
+              </div>
+              <h3><a href="https://clinicaltrials.gov/study/${encodeURIComponent(id.nctId || "")}" target="_blank">${esc(id.briefTitle || "Untitled Study")}</a></h3>
+              <div class="meta">Sponsor: ${esc(sp)} · Conditions: ${esc(conds || "N/A")}</div>
+            </div>
+          `;
+        }).join("");
+      } catch (err) {
+        out.innerHTML = `<p class="meta">ClinicalTrials API error: ${esc(err.message)}</p>`;
+      }
+    }
+
     document.getElementById("verifyBtn").addEventListener("click", verifyCitation);
     document.getElementById("searchBtn").addEventListener("click", searchPapers);
     document.getElementById("climateBtn").addEventListener("click", loadClimate);
     document.getElementById("gridBtn").addEventListener("click", loadGridCarbon);
+    document.getElementById("trialBtn").addEventListener("click", searchTrials);
     verifyCitation();
     loadClimate();
     loadGridCarbon();
+    searchTrials();
   </script>
 </body>
 </html>
